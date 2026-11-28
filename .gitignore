@@ -1,0 +1,38 @@
+# Reference sequences are fetched from the Ensembl REST API at run time.
+# Nothing is bundled, so nothing can drift out of step with Ensembl.
+ref/
+
+# Raw API responses - re-derivable, large, and superseded by the committed tables
+vep_out.json
+sp_out.json
+sp_in.json
+
+# Source-article PDFs are not redistributable
+*.pdf
+!memo/MVA_Society_memo.pdf
+
+# Figure crops and OCR scratch from reading the source figures
+atlas-*.png
+atlas_*.png
+atlas_*.txt
+sui_*.png
+plaja_*.png
+img_p*.png
+pl_p*.png
+txt/
+drive_stage/
+verify/
+memo/pg-*.png
+memo/memo.html
+
+# Working log, kept outside the repository (Polish; available on request)
+OBSERWACJE.md
+
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+
+# Superseded Polish-language working copies and private correspondence
+*.ipynb.bak
+letters/

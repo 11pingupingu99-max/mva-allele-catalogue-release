@@ -1,0 +1,23 @@
+@page { size: A4; margin: 15mm 16mm; }
+header#title-block-header { display: none; }
+body { font-family: "DejaVu Serif", Georgia, serif; font-size: 9.05pt; line-height: 1.28; color: #1a1a1a; }
+h1 { font-size: 15.5pt; margin: 0 0 3pt 0; line-height: 1.22; }
+h2 { font-size: 10.3pt; margin: 9pt 0 3.5pt 0; border-bottom: 0.6pt solid #bbb; padding-bottom: 2.5pt; }
+p { margin: 0 0 5pt 0; text-align: justify; }
+blockquote { margin: 7pt 0 9pt 0; padding: 5pt 8pt; background: #f4f4f2; border-left: 2.2pt solid #777; font-size: 9pt; }
+blockquote p { margin: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 8.1pt; margin: 4pt 0 6pt 0; }
+th, td { border: 0.4pt solid #ccc; padding: 2.6pt 4pt; text-align: left; vertical-align: top; }
+th { background: #ececea; font-weight: bold; }
+table tr > *:first-child { width: 4%; }
+table tr > *:nth-child(2) { width: 30%; }
+#tbl-groups tr > *:first-child { width: 26%; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.6pt; background: #f2f2f0; padding: 0 1.5pt; }
+hr { border: none; border-top: 0.5pt solid #ccc; margin: 10pt 0; }
+ul, ol { margin: 0 0 8pt 0; padding-left: 16pt; }
+li { margin-bottom: 4pt; text-align: justify; }
+/* trzymaj tabele w calosci na jednej stronie */
+table { }
+tr, thead, tbody { page-break-inside: avoid; break-inside: avoid; }
+h2 { page-break-after: avoid; break-after: avoid; }
+

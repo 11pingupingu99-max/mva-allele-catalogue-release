@@ -1,0 +1,25 @@
+gene	allele	class	published_consequence	computed_consequence	ptc_codon	dist_to_last_junction_nt	nmd_prediction	notes
+BUB1B	c.580C>T	nonsense	R194X	p.Arg194Ter	codon 194	+2377	TRIGGER	-
+BUB1B	c.670C>T	nonsense	R224X	p.Arg224Ter	codon 224	+2287	TRIGGER	-
+CEP57	c.241C>T	nonsense	p.R81X	p.Arg81Ter	codon 81	+1031	TRIGGER	-
+CEP57	c.312T>G	nonsense	p.Tyr104*	p.Tyr104Ter	codon 104	+962	TRIGGER	-
+CEP57	c.451C>T	nonsense	p.Arg151Ter	p.Arg151Ter	codon 151	+821	TRIGGER	-
+CEP57	c.523C>T	nonsense	p.Arg175Ter	p.Arg175Ter	codon 175	+749	TRIGGER	-
+CEP57	c.778A>T	nonsense	p.Lys260Ter	p.Lys260Ter	codon 260	+494	TRIGGER	-
+CEP57	c.973C>T	nonsense	p.Arg325Ter	p.Arg325Ter	codon 325	+299	TRIGGER	-
+CEP57	c.1015C>T	nonsense	p.Arg339Ter	p.Arg339Ter	codon 339	+257	TRIGGER	-
+CEP57	c.1117C>T	nonsense	p.Gln373Ter	p.Gln373Ter	codon 373	+155	TRIGGER	-
+TRIP13	c.1060C>T	nonsense	p.Arg354X	p.Arg354Ter	codon 354	+143	TRIGGER	-
+BUB1B	c.1833delT	frameshift	F611fsX625	p.Phe611fsTer15	codon 625	+1083	TRIGGER	DISTANCE RECOMPUTED 2026-11-27 on the MUTANT transcript (junctions shift by the length of the indel / skipped exon); prediction unchanged.
+BUB1B	c.2211_2212insGTTA	frameshift	S738fsX753	p.Leu737fsTer17	codon 753	+704	TRIGGER	DISTANCE RECOMPUTED 2026-11-27 on the MUTANT transcript (junctions shift by the length of the indel / skipped exon); prediction unchanged.
+BUB1B	c.826delG	frameshift	p.Asp276Metfs*21	p.Asp276fsTer21	codon 296	+2070	TRIGGER	DISTANCE RECOMPUTED 2026-11-27 on the MUTANT transcript (junctions shift by the length of the indel / skipped exon); prediction unchanged.
+BUB1B	c.498_505delAAACTTTA	frameshift	(none in source)	p.Glu166fsTer16	codon 181	+2408	TRIGGER	DISTANCE RECOMPUTED 2026-11-27 on the MUTANT transcript (junctions shift by the length of the indel / skipped exon); prediction unchanged.
+CEP57	c.520_521delGA	frameshift	p.(Glu174ThrfsTer4)	p.Glu174fsTer4	codon 177	+741	TRIGGER	DISTANCE RECOMPUTED 2026-11-27 on the MUTANT transcript (junctions shift by the length of the indel / skipped exon); prediction unchanged.
+CEP57	c.915_925dup11	frameshift	p.(Leu309ProfsTer9)	p.Leu309fsTer9	codon 317	+334	TRIGGER	DISTANCE RECOMPUTED 2026-11-27 on the MUTANT transcript (junctions shift by the length of the indel / skipped exon); prediction unchanged.
+CEP57	c.679delA	frameshift	p.(Met227CysfsTer12)	p.Met227fsTer12	codon 238	+559	TRIGGER	DISTANCE RECOMPUTED 2026-11-27 on the MUTANT transcript (junctions shift by the length of the indel / skipped exon); prediction unchanged.
+BUB1B	IVS10-1G>T (= c.1402-1G>T)	splice -> exon 11 skip	483X / 482 aa (Hanks 2004)	p.Gln468fsTer16	codon 483	+1394	TRIGGER	DISTANCE RECOMPUTED 2026-11-27 on the MUTANT transcript (junctions shift by the length of the indel / skipped exon); prediction unchanged.
+BUB1B	c.1402-5A>G	splice -> 4 nt ACAG insertion	p.(Gln468ThrfsTer13) (Kawakami 2025)	p.Gln468fsTer13	codon 480	+1523	TRIGGER	DISTANCE RECOMPUTED 2026-11-27 on the MUTANT transcript (junctions shift by the length of the indel / skipped exon); prediction unchanged.
+BUB1B	AluYa5 intron 8	structural -> exon 9 skip	frameshift (Kato 2017, no numbers)	p.Met353fsTer18	codon 370	+1619	TRIGGER	DISTANCE RECOMPUTED 2026-11-27 on the MUTANT transcript (junctions shift by the length of the indel / skipped exon); prediction unchanged.
+BUB1B	c.1288+5G>A	splice +5 donor region; outcome UNRESOLVED	(none in source)	SpliceAI: loss of the natural donor 0.31, donor gain 0.56 at position +2 (DP_DG=-3 relative to the variant). If used -> exon 2 nt longer -> frameshift. Weak scores: the allele may splice largely correctly.	undetermined	n/a	UNRESOLVED	CORRECTION 2026-11-26: previously TRIGGER, on an assumed skip of exon 9 and on a misreading of DP_DG as the number of nucleotides lost. Both assumptions withdrawn.
+CEP57	c.382+2T>C	splice -> in-frame skip of exon 3 (180 nt)	exon 3 skipping (Langeh 2023)	in-frame deletion of 60 aa; protein 440 aa (WT 500); normal stop codon retained	NO PTC	n/a	NMD NOT APPLICABLE (no PTC generated)	ONLY non-null truncating allele in the catalogue. Exon-skip outcome has published support (Langeh modelled it).
+TRIP13	c.673-1G>C	splice acceptor; cryptic acceptor 3 nt downstream	(none in source)	SpliceAI: acceptor loss 0.97, gain 0.95 at +3 -> loss of 2 nt from the start of exon 8 -> frameshift, p.Ser225TrpfsTer16 (PREDICTION)	240	+483	TRIGGER (prediction)	CORRECTION 2026-11-26: an in-frame exon skip with no PTC was previously assumed. Note: Yost predicted an acceptor shift in the OPPOSITE direction; the frame breaks either way, but the peptide remains a prediction. | DISTANCE RECOMPUTED 2026-11-27 on the MUTANT transcript (junctions shift by the length of the indel / skipped exon); prediction unchanged.
