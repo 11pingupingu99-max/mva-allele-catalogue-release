@@ -11,11 +11,12 @@ That happened once in this project, which is why this script reports it.
 
 Usage:  python3 verify.py
 """
-import csv, json, pathlib, subprocess, sys, time
+import csv, pathlib, subprocess, sys, time
 from collections import Counter
 
 from nmd_core import (load, junctions, translate_from, ptc_of_frameshift,
-                      nmd_call, mutant_junctions, CODON, AA3)
+                      mutant_junctions, CODON, apply_indel)
+from run_nmd import FRAMESHIFT, NONSENSE, frameshift_protein, generate_rows
 
 TRANSCRIPTS = {"BUB1B": "ENST00000287598", "CEP57": "ENST00000325542",
                "TRIP13": "ENST00000166345"}
@@ -48,21 +49,6 @@ ensure_ref()
 G = {g: load(g) for g in TRANSCRIPTS}
 J = {g: junctions(G[g][1]) for g in G}
 
-NONSENSE = [("BUB1B", "c.580C>T", 194), ("BUB1B", "c.670C>T", 224),
-            ("CEP57", "c.241C>T", 81), ("CEP57", "c.312T>G", 104),
-            ("CEP57", "c.451C>T", 151), ("CEP57", "c.523C>T", 175),
-            ("CEP57", "c.778A>T", 260), ("CEP57", "c.973C>T", 325),
-            ("CEP57", "c.1015C>T", 339), ("CEP57", "c.1117C>T", 373),
-            ("TRIP13", "c.1060C>T", 354)]
-
-FRAMESHIFT = [("BUB1B", "c.1833delT", 1833, 1, ""),
-              ("BUB1B", "c.2211_2212insGTTA", 2211, 0, "GTTA"),
-              ("BUB1B", "c.826delG", 826, 1, ""),
-              ("BUB1B", "c.498_505delAAACTTTA", 498, 8, ""),
-              ("CEP57", "c.520_521delGA", 520, 2, ""),
-              ("CEP57", "c.915_925dup11", 925, 0, "CAATGTTCAGC"),
-              ("CEP57", "c.679delA", 679, 1, "")]
-
 b, c57, t = G["BUB1B"][0], G["CEP57"][0], G["TRIP13"][0]
 SPLICE = [
     ("BUB1B",  "IVS10-1G>T (= c.1402-1G>T)", b[:1401] + b[1517:],        dict(skip_exon_start=1402)),
@@ -72,9 +58,15 @@ SPLICE = [
     ("CEP57",  "c.382+2T>C",                 c57[:202] + c57[382:],      dict(skip_exon_start=203)),
 ]
 
-rows = {(r["gene"], r["allele"]): r
-        for r in csv.DictReader(open("nmd_results.tsv"), delimiter="\t")}
-assert len(rows) == 24, f"nmd_results.tsv holds {len(rows)} scenarios, expected 24"
+with open("nmd_results.tsv", encoding="utf-8", newline="") as stream:
+    reader = csv.reader(stream, delimiter="\t")
+    header = next(reader)
+    table = list(reader)
+rows = {(r[0], r[1]): dict(zip(header, r)) for r in table}
+assert len(rows) == len(table) == 25, "Expected 25 unique NMD scenarios"
+assert generate_rows() == table, "Committed NMD table differs from run_nmd.py"
+calls = Counter(row["nmd_prediction"].split(" (", 1)[0] for row in rows.values())
+assert calls == {"TRIGGER": 23, "NMD NOT APPLICABLE": 1, "UNRESOLVED": 1}, calls
 
 fails, n_codon, n_dist, n_struct = [], 0, 0, 0
 
@@ -102,20 +94,24 @@ def check(gene, allele, ptc_codon, dist):
             fails.append(f"{gene} {allele}: distance {dist:+d} computed, table says {want_dist}")
 
 
-for gene, allele, codon in NONSENSE:
+for gene, allele, _, expected_ref, codon in NONSENSE:
     cds = G[gene][0]
     ref = CODON.get(cds[(codon - 1) * 3:(codon - 1) * 3 + 3], "X")
-    if ref == "X" or AA3.get(ref) is None:
+    if ref != expected_ref:
         fails.append(f"{gene} {allele}: codon {codon} does not read as a codon")
     ptc = (codon - 1) * 3 + 1
     check(gene, allele, codon, J[gene][-1] - ptc)
 
-for gene, allele, pos, dele, ins in FRAMESHIFT:
+for gene, allele, _, pos, dele, ins in FRAMESHIFT:
     cds = G[gene][0]
-    first, ptc_codon, ptc_pos, _ = ptc_of_frameshift(cds, pos, dele, ins)
+    first, ptc_codon, ptc_pos, length = ptc_of_frameshift(cds, pos, dele, ins)
     delta = len(ins) - dele
     Jm, n_mut = mutant_junctions(G[gene][1], edit_pos=pos, delta=delta)
     assert n_mut == len(cds) + delta, f"{allele}: mutant transcript length mismatch"
+    mut = apply_indel(cds, pos, dele, ins)
+    protein = frameshift_protein(cds, first, length, mut, allele)
+    if rows[(gene, allele)]["computed_consequence"] != protein:
+        fails.append(f"{gene} {allele}: protein consequence differs from {protein}")
     check(gene, allele, ptc_codon, Jm[-1] - ptc_pos)
 
 for gene, allele, mut, kw in SPLICE:
@@ -141,8 +137,6 @@ if "UNRESOLVED" not in unres["nmd_prediction"].upper():
     fails.append(f"BUB1B c.1288+5G>A: table no longer carries it as unresolved")
 
 # headline position counts, re-derived from the seed table
-ALIAS = {"c.IVS10-5A>G": "c.1402-5A>G", "IVS10-5A>G": "c.1402-5A>G",
-         "c.IVS10-1G>T": "c.1402-1G>T", "IVS10-1G>T (= c.1402-1G>T)": "c.1402-1G>T"}
 recs = [a for a in csv.DictReader(
             [l for l in open("catalogue_seed.tsv") if not l.startswith("#")], delimiter="\t")
         if a.get("gene")]
@@ -154,25 +148,24 @@ keys = set()
 for a in recs:
     if a in excluded:
         continue
-    al = (a["allele_published"] or "-").strip()
-    al = ALIAS.get(al, al)
+    al = (a["allele_normalized"] or a["allele_published"] or "-").strip()
     keys.add((a["gene"], al if al != "-" else "PROT:" + (a["protein_published"] or "").strip()))
 unresolved = {k for k in keys if "unknown" in k[1].lower() or "no transcript" in k[1].lower()}
 by_gene = dict(Counter(g for g, _ in keys))
 
-EXPECT = {"records": 46, "positions": 42, "variant": 41,
-          "by_gene": {"BUB1B": 26, "CEP57": 14, "TRIP13": 2}}
+EXPECT = {"records": 47, "positions": 43, "variant": 42,
+          "by_gene": {"BUB1B": 27, "CEP57": 14, "TRIP13": 2}}
 got = {"records": len(recs), "positions": len(keys),
        "variant": len(keys) - len(unresolved), "by_gene": by_gene}
 for k, v in EXPECT.items():
     if got[k] != v:
-        fails.append(f"catalogue {k}: {got[k]} derived, memo states {v}")
+        fails.append(f"catalogue {k}: {got[k]} derived, release expects {v}")
 
 print(f"compared {n_codon} PTC codons and {n_dist} distances against nmd_results.tsv,"
       f" plus {n_struct} structural calls")
 print(f"catalogue: {got['records']} source records -> {got['positions']} positions"
       f" ({got['variant']} variant), by gene {got['by_gene']}")
-assert n_codon >= 22 and n_dist >= 22, (
+assert (n_codon, n_dist, n_struct) == (23, 23, 2), (
     f"only {n_codon} codon and {n_dist} distance comparisons were made - the check "
     f"did not cover the table, so a pass here would mean nothing")
 if fails:
@@ -180,4 +173,9 @@ if fails:
     for f in fails:
         print("  -", f)
     sys.exit(1)
+assert {
+    ("BUB1B", "c.2208_2211dup"),
+    ("BUB1B", "c.2363_2364del"),
+    ("BUB1B", "rs576524605"),
+} <= keys, "Reconciled BUB1B entries are missing"
 print("all checks passed")

@@ -14,11 +14,11 @@ concerning any individual patient belong to that patient's treating clinical tea
 
 | | |
 |---|---|
-| Source records -> positions | 46 -> **42** after deduplication (41 variant + 1 unresolved paternal allele of Hanks family 5) |
-| By gene | BUB1B 26, CEP57 14, TRIP13 2 |
+| Source records -> positions | 47 -> **43** after deduplication (42 variant + 1 unresolved paternal allele of Hanks family 5) |
+| By gene | BUB1B 27, CEP57 14, TRIP13 2 |
 | Classes of defect found in the canonical allele table | **7** |
-| NMD assessed | 24 scenarios: 22 predicted NMD targets, 1 with no PTC in the scenario assessed, 1 unresolved, **zero predicted PTC escapes** |
-| VEP annotated | 31 variants - GRCh38, consequence terms, rs IDs, ClinVar VCVs, gnomAD per-population |
+| NMD assessed | 25 scenarios: 23 predicted NMD targets, 1 with no PTC in the scenario assessed, 1 unresolved, **zero predicted PTC escapes** |
+| VEP snapshot (v0.8) | 31 variants - GRCh38, consequence terms, rs IDs, ClinVar VCVs, gnomAD per-population |
 
 Two methodological points the catalogue insists on. NMD margins are measured on the
 **mutant** transcript, not the wild type: an indel or a skipped exon shifts every
@@ -35,29 +35,34 @@ published experimental proof of NMD - so the method is tested at its weakest poi
 | file | what it is |
 |---|---|
 | `MVA_allele_catalogue.ipynb` | the notebook: narrative, derivation and every figure quoted above. Self-contained - see below |
-| `catalogue_seed.tsv` | v0.8 - the 46 source records, each with its primary source and a source-type tag |
-| `nmd_results.tsv` | the 24 NMD scenarios, with distances on the mutant transcript |
+| `catalogue_seed.tsv` | v0.9 - 47 source records with provenance tags and a normalised identifier where reconciled |
+| `nmd_results.tsv` | the 25 NMD scenarios, with distances on the mutant transcript |
 | `vep_annotations.tsv` | Ensembl VEP output for 31 variants. SpliceAI and MaxEntScan were retrieved in a separate pass and are reported alongside, never merged into this table |
 | `vep_in.json` | the HGVS list submitted to VEP |
 | `nmd_core.py` | exon/CDS map, protein-consequence QC, the 50-nt rule with the last-exon and start-proximal cases handled explicitly, and `mutant_junctions()` |
-| `run_nmd.py` | batch run over every truncating allele with a resolved CDS position |
+| `nmd_results_CURATED.tsv` | six curated splice or structural scenarios used as generator inputs |
+| `run_nmd.py` | generates the NMD table from reference data and the curated inputs |
+| [Qu et al. addendum](ADDENDUM_Qu2025_table_audit.md) | audit of Table 1, including source corrections and unresolved interpretations |
 | `verify.py` | drift guard: recomputes the committed tables and fails if they no longer match the code |
-| `memo/` | the two-page memo prepared for the MVA Society, and the script that builds its PDF |
+| `memo/` | the two-page memo sent to the MVA Society in November 2026, preserved as a dated snapshot, and its build script |
 
 ## Running it
 
 ```bash
-python3 verify.py                                  # ~5 s, needs network
+python3 verify.py                                  # fetches reference data if missing
+python3 run_nmd.py                                 # regenerates the table using ref/
 jupyter nbconvert --execute --to notebook MVA_allele_catalogue.ipynb
 ```
 
 The notebook runs **from an empty directory**. Its first code cell writes
-`nmd_core.py`, `catalogue_seed.tsv` and `vep_in.json` out of embedded base64 if
+the NMD module, seed, VEP input, NMD generator and curated NMD scenarios from
+embedded data if
 they are not already beside it, and the next cell fetches the reference sequences
 from the Ensembl REST API with retries, validating each response rather than
 trusting the exit code. No reference files are bundled, so nothing can drift out
 of step with Ensembl. Requirements: `python3` and `curl`; network access to
-`rest.ensembl.org`. Verified end to end from a clean clone, zero errors.
+`rest.ensembl.org`. The two live VEP cells use the historical input sets. The committed VEP snapshot
+does not cover the Qu deletion or the revised GTTA representation.
 
 Files already present are never overwritten, so a local edit to `nmd_core.py` or
 the seed table survives a re-run.
@@ -71,9 +76,10 @@ of premature stop codons, which is why uncertain calls are carried as unresolved
 rather than smoothed over. Two of my own assumptions failed on checking and are
 recorded in the package rather than quietly dropped: TRIP13 `c.673-1G>C` is
 unlikely to skip its exon, and BUB1B `c.1288+5G>A` is not the in-frame loss of one
-codon I first took it for. One Chinese-language 2025 report remains inaccessible to
-me. No phenotype linkage is attempted - deliberately, so the allele layer can be
-checked on its own before anything is built on top of it.
+codon I first took it for. Qu et al. 2025 was consulted in a supplied copy and is cited by DOI. The
+new deletion and the revised GTTA representation were checked against the
+CDS. Table 1 PCS values are descriptive and incompletely phased. They do
+not determine the mechanism of the unresolved paternal allele in Hanks family 5.
 
 MVA has at least seven numbered OMIM forms. This catalogue covers three of them.
 

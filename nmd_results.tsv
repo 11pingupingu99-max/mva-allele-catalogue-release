@@ -10,8 +10,9 @@ CEP57	c.973C>T	nonsense	p.Arg325Ter	p.Arg325Ter	codon 325	+299	TRIGGER	-
 CEP57	c.1015C>T	nonsense	p.Arg339Ter	p.Arg339Ter	codon 339	+257	TRIGGER	-
 CEP57	c.1117C>T	nonsense	p.Gln373Ter	p.Gln373Ter	codon 373	+155	TRIGGER	-
 TRIP13	c.1060C>T	nonsense	p.Arg354X	p.Arg354Ter	codon 354	+143	TRIGGER	-
-BUB1B	c.1833delT	frameshift	F611fsX625	p.Phe611fsTer15	codon 625	+1083	TRIGGER	DISTANCE RECOMPUTED 2026-11-27 on the MUTANT transcript (junctions shift by the length of the indel / skipped exon); prediction unchanged.
-BUB1B	c.2211_2212insGTTA	frameshift	S738fsX753	p.Leu737fsTer17	codon 753	+704	TRIGGER	DISTANCE RECOMPUTED 2026-11-27 on the MUTANT transcript (junctions shift by the length of the indel / skipped exon); prediction unchanged.
+BUB1B	c.1833delT	frameshift	F611fsX625	p.Phe611LeufsTer15	codon 625	+1083	TRIGGER	DISTANCE RECOMPUTED 2026-11-27 on the MUTANT transcript (junctions shift by the length of the indel / skipped exon); prediction unchanged. | The recalculated Phe611LeufsTer15 agrees with Qu 2025.
+BUB1B	c.2208_2211dup	frameshift	S738fsX753	p.Ser738ValfsTer16	codon 753	+704	TRIGGER	DISTANCE RECOMPUTED 2026-11-27 on the MUTANT transcript (junctions shift by the length of the indel / skipped exon); prediction unchanged. | Normalised tandem duplication of GTTA. Hanks 2004: c.2211-2insGTTA; previous internal key: c.2211_2212insGTTA. The corrected first affected codon is 738 rather than 737; PTC and NMD margin are unchanged.
+BUB1B	c.2363_2364del	frameshift	p.S788Cfs*29 (Qu 2025)	p.Ser788CysfsTer29	codon 816	+509	TRIGGER	Qu 2025, doi:10.3760/cma.j.cn511374-20240716-00393, read from a supplied copy. Protein consequence reproduced from the CDS.
 BUB1B	c.826delG	frameshift	p.Asp276Metfs*21	p.Asp276fsTer21	codon 296	+2070	TRIGGER	DISTANCE RECOMPUTED 2026-11-27 on the MUTANT transcript (junctions shift by the length of the indel / skipped exon); prediction unchanged.
 BUB1B	c.498_505delAAACTTTA	frameshift	(none in source)	p.Glu166fsTer16	codon 181	+2408	TRIGGER	DISTANCE RECOMPUTED 2026-11-27 on the MUTANT transcript (junctions shift by the length of the indel / skipped exon); prediction unchanged.
 CEP57	c.520_521delGA	frameshift	p.(Glu174ThrfsTer4)	p.Glu174fsTer4	codon 177	+741	TRIGGER	DISTANCE RECOMPUTED 2026-11-27 on the MUTANT transcript (junctions shift by the length of the indel / skipped exon); prediction unchanged.

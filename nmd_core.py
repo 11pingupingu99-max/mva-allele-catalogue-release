@@ -66,9 +66,16 @@ def apply_indel(cds, pos1, deleted=0, inserted=""):
 
 
 def ptc_of_frameshift(cds, pos1, deleted=0, inserted=""):
-    """Return (first_affected_codon, ptc_codon_number, ptc_cds_pos, fs_offset_aa) on the mutant CDS."""
+    """Return the first affected codon, PTC codon, PTC position and frameshift length.
+
+    The insertion coordinate is the base before the edit. If it ends a
+    codon, the insertion first affects the next codon.
+    """
     mut = apply_indel(cds, pos1, deleted, inserted)
-    first_codon = (pos1 - 1) // 3 + 1
+    if deleted:
+        first_codon = (pos1 - 1) // 3 + 1
+    else:
+        first_codon = pos1 // 3 + 1
     start0 = (first_codon - 1) * 3
     aas, stop_i = translate_from(mut, start0)
     if stop_i is None:
